@@ -20,6 +20,12 @@ OK   1472541  BidKing Demo
 ...
 ```
 
+Ship it as one file:
+
+```bash
+pyinstaller --clean --noconfirm slc.spec     # -> dist/slc.exe, 8.5 MB
+```
+
 ---
 
 ## Why this exists
@@ -132,8 +138,10 @@ where it stopped. Every real removal is appended to `~/.slc/removed.jsonl`.
 
 Useful flags:
 
-- `--max-rounds 0` — client channel only, skip the slow web loop
+- `--max-rounds 0` (default) — client channel only, skip the slow web loop
 - `--max-rounds 20` — at most twenty web attempts, then exit
+- `--max-rounds -1` — keep looping the web channel until nothing is left
+- `--max-misses 3` — stop retrying a package after three web refusals
 - `slc monitor` — live dashboard
 - `slc status` — one-shot summary
 
