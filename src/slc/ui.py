@@ -4,6 +4,9 @@ from __future__ import annotations
 import os
 import sys
 
+ESC = "\x1b["
+
+
 def _use_color() -> bool:
     return sys.stdout.isatty() and os.environ.get("NO_COLOR") is None
 
