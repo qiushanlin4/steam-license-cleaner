@@ -1,0 +1,31 @@
+# --- build artefacts ---
+build/
+dist/
+*.egg-info/
+*.spec.bak
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- secrets and user data: never commit these ---
+cookies.json
+*.cookies.json
+state.json
+removed.jsonl
+scan.json
+scan.csv
+licenses_print.txt
+app_names.json
+.slc/
+
+# --- editor / os ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
